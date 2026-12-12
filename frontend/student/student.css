@@ -1,0 +1,428 @@
+.student-portal {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 15.5rem minmax(0, 1fr);
+  color: var(--printora-text);
+  background: var(--printora-bg);
+  font: 1rem/1.5 var(--printora-font);
+}
+.student-portal *, .student-portal *::before, .student-portal *::after { box-sizing: border-box; }
+.student-portal [hidden] { display: none !important; }
+.student-portal :focus-visible { outline: 2px solid var(--printora-primary); outline-offset: 3px; }
+.student-portal :is(h1, h2, main)[tabindex="-1"]:focus { outline: none; }
+.student-portal main, .student-portal .view-card, .student-portal .quote-card { min-width: 0; }
+.student-portal a { color: var(--printora-accent-text); }
+.student-portal svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.student-portal .skip-link {
+  position: fixed;
+  top: .75rem;
+  left: .75rem;
+  z-index: 3;
+  transform: translateY(-200%);
+  background: var(--printora-surface);
+  padding: .65rem 1rem;
+}
+.student-portal .skip-link:focus { transform: none; }
+.student-portal .sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 2.2rem;
+  padding: 1.65rem 1rem 1rem;
+  background: var(--printora-surface);
+  border-right: 1px solid var(--printora-border);
+}
+.student-portal .brand {
+  display: flex;
+  gap: .7rem;
+  align-items: center;
+  padding-inline: .45rem;
+  color: var(--printora-text);
+  text-decoration: none;
+}
+.student-portal .brand strong { display: block; font-size: 1.5rem; font-weight: 750; letter-spacing: -.055em; line-height: 1.1; }
+.student-portal .brand small { color: var(--printora-muted); font-size: .78rem; }
+.student-portal nav { display: grid; gap: .35rem; }
+.student-portal nav a, .student-portal .theme-button {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  min-height: 2.75rem;
+  padding: .55rem .75rem;
+  border-radius: var(--printora-radius);
+  font-size: .9rem;
+  font-weight: 600;
+  color: var(--printora-muted);
+  text-decoration: none;
+}
+.student-portal nav a:hover, .student-portal nav a[aria-current], .student-portal .theme-button:hover {
+  color: var(--printora-accent-text);
+  background: var(--printora-accent);
+}
+.student-portal .theme-button {
+  margin-top: auto;
+  border: 1px solid var(--printora-border);
+  background: var(--printora-surface);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.student-portal .topbar {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  min-height: 4.35rem;
+  padding: .75rem clamp(1.25rem, 4vw, 3.75rem);
+  background: var(--printora-surface);
+  border-bottom: 1px solid var(--printora-border);
+  color: var(--printora-muted);
+  font-size: .875rem;
+}
+.student-portal .topbar strong { color: var(--printora-text); }
+.student-portal .topbar-divider { height: 1rem; width: 1px; background: var(--printora-input-border); }
+.student-portal .workspace { max-width: 87rem; margin: auto; padding: 1.65rem clamp(1.25rem, 3vw, 3rem) 3rem; }
+.student-portal .page-heading { margin-bottom: 1.2rem; }
+.student-portal h1, .student-portal h2, .student-portal p { margin: 0; }
+.student-portal h1 { font-size: clamp(1.85rem, 3vw, 2.5rem); line-height: 1.12; letter-spacing: -.048em; }
+.student-portal h2, .student-portal legend { font-size: var(--printora-font-lg); font-weight: 700; letter-spacing: -.015em; }
+.student-portal .page-heading p { margin-top: .55rem; color: var(--printora-muted); }
+.student-portal .order-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+  gap: 1.25rem;
+  align-items: start;
+}
+.student-portal .form-card, .student-portal .quote-card, .student-portal .view-card, .student-portal .confirmation {
+  padding: clamp(1rem, 2.25vw, 1.55rem);
+}
+.student-portal .form-section + .form-section { border-top: 1px solid var(--printora-border); margin-top: .9rem; padding-top: .8rem; }
+.student-portal fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.student-portal legend { padding: 0; margin-bottom: .65rem; }
+.student-portal .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin-top: .65rem; }
+.student-portal .field-grid label, .student-portal .track-form label { font-size: .875rem; font-weight: 650; }
+.student-portal .field-grid input, .student-portal .track-form input { margin-top: .3rem; font-weight: 400; }
+.student-portal .field-grid small, .student-portal .urgent-option small { display: block; color: var(--printora-muted); font-size: .78rem; font-weight: 400; margin-top: .28rem; }
+.student-portal .type-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; }
+.student-portal .type-option {
+  position: relative;
+  display: grid;
+  gap: .16rem;
+  align-content: start;
+  padding: .65rem;
+  border: 1px solid var(--printora-input-border);
+  border-radius: var(--printora-radius);
+  cursor: pointer;
+}
+.student-portal .type-option:has(:checked), .student-portal .type-option:hover {
+  background: var(--printora-accent);
+  border-color: var(--printora-primary);
+}
+.student-portal .type-option:focus-within { outline: 2px solid var(--printora-primary); outline-offset: 2px; }
+.student-portal input:is([type=radio], [type=checkbox]) { width: 1rem; height: 1rem; margin: 0; accent-color: var(--printora-primary); cursor: pointer; }
+.student-portal .type-option input { position: absolute; top: .75rem; right: .65rem; }
+.student-portal .type-option svg { color: var(--printora-accent-text); margin-bottom: .3rem; }
+.student-portal .type-option strong, .student-portal .services strong { font-size: .875rem; }
+.student-portal .type-option span, .student-portal .services span, .student-portal .optional { font-size: .78rem; color: var(--printora-muted); font-weight: 400; }
+.student-portal .optional { margin-left: .3rem; }
+.student-portal .quantities { margin-top: .85rem; }
+.student-portal .services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
+.student-portal .services label {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: .55rem;
+  padding: .55rem .65rem;
+  border-radius: var(--printora-radius-sm);
+  background: var(--printora-bg);
+  border: 1px solid var(--printora-border);
+  cursor: pointer;
+}
+.student-portal .services label span { grid-column: 2; }
+.student-portal .services label:hover, .student-portal .services label:has(:checked) {
+  background: var(--printora-accent);
+  border-color: var(--printora-primary);
+}
+.student-portal .urgent-option {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: .6rem;
+  cursor: pointer;
+  font-size: .9rem;
+}
+.student-portal .urgent-option svg { color: var(--printora-warning); }
+.student-portal .urgent-option {
+  min-height: 3.65rem;
+  padding: .5rem .7rem;
+  border: 1px solid var(--printora-border);
+  border-radius: var(--printora-radius);
+  background: var(--printora-bg);
+}
+.student-portal .urgent-option:has(:checked) { border-color: var(--printora-primary); }
+.student-portal .quote-card { position: sticky; top: 1rem; }
+.student-portal .quote-heading { display: flex; align-items: center; gap: .65rem; }
+.student-portal .icon-tile, .student-portal .confirmation-mark {
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  flex: none;
+  color: var(--printora-accent-text);
+  background: var(--printora-accent);
+  border-radius: var(--printora-radius-sm);
+}
+.student-portal .quote-lines { display: grid; gap: .38rem; margin: .9rem 0; font-size: .875rem; }
+.student-portal .breakdown { padding-top: .75rem; border-top: 1px solid var(--printora-border); }
+.student-portal .breakdown dd { white-space: nowrap; }
+.student-portal .quote-lines div { display: flex; justify-content: space-between; gap: .55rem; }
+.student-portal .quote-lines dt { color: var(--printora-muted); }
+.student-portal .quote-lines dd { margin: 0; text-align: end; font-weight: 650; max-width: 68%; }
+.student-portal .quote-total {
+  padding: .8rem .9rem .7rem;
+  background: var(--printora-accent);
+  color: var(--printora-accent-text);
+  border-radius: var(--printora-radius);
+  font-weight: 650;
+}
+.student-portal .quote-total output { display: block; font-size: clamp(1.55rem, 2.55vw, 2.25rem); letter-spacing: -.04em; }
+.student-portal .quote-total output:empty { display: none; }
+.student-portal .quote-total .feedback { margin-top: .15rem; }
+.student-portal .place-order { width: 100%; margin-top: 1rem; justify-content: space-between; }
+.student-portal .feedback { color: var(--printora-muted); font-weight: 400; font-size: var(--printora-font-sm); margin-top: .65rem; }
+.student-portal .feedback:empty { display: none; }
+.student-portal .feedback.error { color: var(--printora-error); }
+.student-portal .confirmation { display: flex; align-items: flex-start; gap: .9rem; }
+.student-portal .confirmation > div:last-child { min-width: 0; flex: 1; }
+.student-portal .confirmation-mark { background: var(--printora-success-bg); color: var(--printora-success); }
+.student-portal .confirmation p, .student-portal .help-steps p { color: var(--printora-muted); margin-top: .3rem; }
+.student-portal .actions, .student-portal .track-form { display: flex; flex-wrap: wrap; gap: .6rem; align-items: end; }
+.student-portal .track-form label { flex: 1 1 16rem; }
+.student-portal .timeline {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 1.4rem 0;
+  padding: 0;
+  list-style: none;
+}
+.student-portal .timeline li {
+  display: grid;
+  position: relative;
+  justify-items: center;
+  gap: .35rem;
+  font-size: .8rem;
+  color: var(--printora-muted);
+}
+.student-portal .timeline li + li::before {
+  content: "";
+  position: absolute;
+  height: 2px;
+  width: 100%;
+  top: .9rem;
+  right: 50%;
+  background: var(--printora-border);
+}
+.student-portal .timeline li span {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 1.85rem;
+  height: 1.85rem;
+  place-items: center;
+  border-radius: 100%;
+  background: var(--printora-bg);
+  border: 1px solid var(--printora-input-border);
+}
+.student-portal .timeline li.done span, .student-portal .timeline li.done::before {
+  background: var(--printora-success-bg);
+  color: var(--printora-success);
+}
+.student-portal .timeline li[aria-current] { font-weight: 700; color: var(--printora-accent-text); }
+.student-portal .timeline li[aria-current] span { background: var(--printora-primary); border-color: transparent; color: var(--printora-on-primary); }
+.student-portal .details-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .7rem;
+}
+.student-portal .details-list div { background: var(--printora-bg); border-radius: var(--printora-radius-sm); padding: .65rem .75rem; overflow-wrap: anywhere; }
+.student-portal .details-list dt { color: var(--printora-muted); font-size: .78rem; }
+.student-portal .details-list dd { margin: .2rem 0 0; font-weight: 650; }
+.student-portal .recent-heading, .student-portal .tracking-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .7rem;
+}
+.student-portal .tracking-meta { margin-top: 1rem; color: var(--printora-muted); }
+.student-portal .recent-controls, .student-portal .recent-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+  margin: .75rem 0;
+}
+.student-portal .recent-controls { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.student-portal .recent-controls label { font-size: .875rem; font-weight: 650; }
+.student-portal .recent-controls .printora-input { margin-top: .25rem; font-weight: 400; }
+.student-portal .recent-stats > div { padding: .8rem 1rem; }
+.student-portal .recent-stats dt { color: var(--printora-muted); font-size: .8rem; }
+.student-portal .recent-stats dd { margin: .15rem 0 0; color: var(--printora-accent-text); font-size: 1.6rem; font-weight: 750; }
+.student-portal .recent-table-wrap { overflow-x: auto; margin-top: .85rem; }
+.student-portal .recent-table { min-width: 39rem; font-size: .875rem; }
+.student-portal .recent-table td:nth-child(2) { min-width: 8rem; overflow-wrap: anywhere; }
+.student-portal .recent-table td:is(:first-child, :nth-child(6)) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.student-portal .recent-table tbody tr:hover { background: var(--printora-bg); }
+.student-portal .recent-table .printora-button { min-height: 2.25rem; }
+.student-portal .confirmation-id { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: .85rem; }
+.student-portal .confirmation-id strong { font-size: 1.9rem; color: var(--printora-accent-text); letter-spacing: -.04em; overflow-wrap: anywhere; }
+.student-portal .receipt-brand { display: none; }
+.student-portal .receipt-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: .65rem .85rem;
+  border-radius: var(--printora-radius-sm);
+  background: var(--printora-accent);
+  color: var(--printora-accent-text);
+  font-weight: 650;
+}
+.student-portal .receipt-total strong { font-size: 1.35rem; }
+.student-portal .receipt-note { margin-bottom: .85rem; font-size: var(--printora-font-sm); }
+.student-portal .help-layout { display: grid; grid-template-columns: 1.15fr 1fr; align-items: start; gap: 1rem; }
+.student-portal .help-steps { display: grid; gap: .7rem; padding: 0; margin: 0; list-style: none; }
+.student-portal .help-steps li { display: flex; align-items: flex-start; gap: .7rem; padding: .9rem; }
+.student-portal .help-steps li > div { flex: 1; min-width: 0; }
+.student-portal .help-steps li > svg { color: var(--printora-accent-text); margin-top: .25rem; }
+.student-portal .step-number {
+  display: grid;
+  place-items: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  flex: none;
+  border-radius: var(--printora-radius-sm);
+  color: var(--printora-accent-text);
+  background: var(--printora-accent);
+  font-weight: 750;
+}
+.student-portal .pricing-guide .printora-table { margin: .6rem 0; font-size: .875rem; }
+.student-portal .pricing-guide .printora-table th[scope="row"] { background: transparent; }
+.student-portal .pricing-guide p { color: var(--printora-muted); font-size: .875rem; }
+.student-portal dialog { max-width: min(28rem, calc(100vw - 2rem)); color: var(--printora-text); padding: 1.35rem; }
+.student-portal dialog p { margin: .55rem 0 1rem; color: var(--printora-muted); }
+.student-portal dialog::backdrop { background: rgb(15 20 36 / 60%); }
+.student-portal .portal-toast {
+  position: fixed;
+  z-index: 2;
+  bottom: 1rem;
+  right: 1rem;
+  max-width: min(24rem, calc(100vw - 2rem));
+  padding: .7rem 1rem;
+  border-radius: var(--printora-radius);
+  color: var(--printora-success);
+  background: var(--printora-success-bg);
+  border: 1px solid currentColor;
+  box-shadow: var(--printora-shadow);
+  font-weight: 650;
+  pointer-events: none;
+}
+.student-portal .portal-toast:empty { display: none; }
+.student-portal .portal-toast.error { color: var(--printora-error); background: var(--printora-surface); }
+.student-portal .loading::before {
+  content: "";
+  display: inline-block;
+  width: .65rem;
+  height: .65rem;
+  margin-right: .45rem;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 100%;
+  animation: loading-spin .8s linear infinite;
+}
+@keyframes loading-spin { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: no-preference) {
+  .student-portal :is(.printora-button, .theme-button, nav a, .type-option, .services label) {
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .student-portal .loading::before { animation: none; }
+}
+
+@media (max-width: 70rem) {
+  .student-portal { grid-template-columns: 12rem minmax(0, 1fr); }
+  .student-portal .workspace { padding-inline: 1.4rem; }
+}
+@media (max-width: 56rem) {
+  .student-portal { display: block; }
+  .student-portal .sidebar { position: static; height: auto; flex-direction: row; align-items: center; flex-wrap: wrap; gap: .6rem; padding: .75rem 1rem; border-right: 0; border-bottom: 1px solid var(--printora-border); }
+  .student-portal nav { order: 1; flex-basis: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .student-portal nav a { justify-content: center; gap: .3rem; padding: .4rem .2rem; text-align: center; }
+  .student-portal .theme-button { margin: 0 0 0 auto; }
+  .student-portal .topbar { display: none; }
+  .student-portal .order-grid { grid-template-columns: minmax(0, 1fr) minmax(15rem, 18rem); }
+}
+@media (max-width: 41rem) {
+  .student-portal .workspace { padding: 1.3rem .85rem 2rem; }
+  .student-portal .order-grid { grid-template-columns: 1fr; gap: .85rem; }
+  .student-portal .quote-card { position: static; }
+  .student-portal nav a { font-size: .76rem; }
+  .student-portal nav svg { display: none; }
+  .student-portal .type-options { gap: .35rem; }
+  .student-portal .type-option { padding: .5rem .35rem; }
+  .student-portal .type-option strong { font-size: .75rem; overflow-wrap: anywhere; }
+  .student-portal .type-option span { font-size: .72rem; }
+  .student-portal .details-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .student-portal .confirmation { display: block; }
+  .student-portal .confirmation-mark { margin-bottom: .65rem; }
+  .student-portal .services, .student-portal .help-layout { grid-template-columns: 1fr; }
+  .student-portal .services label { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .student-portal .services label span { grid-column: auto; }
+  .student-portal .recent-stats { gap: .4rem; }
+  .student-portal .recent-stats > div { padding: .5rem; }
+}
+@media (max-width: 24rem) {
+  .student-portal .field-grid:not(.quantities) { grid-template-columns: 1fr; }
+  .student-portal .services label { grid-template-columns: auto 1fr; }
+  .student-portal .services label span { grid-column: 2; }
+}
+
+@page printora-receipt { size: A4; margin: 15mm; }
+
+@media print {
+  .student-portal:has(#view-new-order:not([hidden]) #order-confirmation:not([hidden])) {
+    display: block;
+    min-height: auto;
+    color-scheme: light;
+    color: #000;
+    background: white;
+  }
+  .student-portal:has(#view-new-order:not([hidden]) #order-confirmation:not([hidden]))
+    :is(.sidebar, .topbar, .page-heading, .skip-link, .portal-account, .confirmation-mark, .actions, #copy-feedback, #receipt-feedback, .portal-toast, #confirmation-heading, #confirmation-heading + p) {
+    display: none;
+  }
+  .student-portal:has(#view-new-order:not([hidden]) #order-confirmation:not([hidden])) .workspace { padding: 0; max-width: none; }
+  .student-portal #order-confirmation { page: printora-receipt; display: block; box-shadow: none; border: 0; padding: 0; color: #000; background: white; }
+  .student-portal #order-confirmation :is(.receipt-note, .receipt-brand, dt, .confirmation-id strong, .printora-badge, .receipt-total) { color: #000; }
+  .student-portal #order-confirmation .receipt-brand { display: flex; align-items: center; gap: .75rem; margin-bottom: .9rem; }
+  .student-portal #order-confirmation .receipt-brand img { filter: grayscale(1); }
+  .student-portal #order-confirmation .details-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .student-portal #order-confirmation .details-list div { border: 1px solid #b4bac7; background: white; break-inside: avoid; }
+  .student-portal #order-confirmation .printora-badge { background: white; border: 1px solid #b4bac7; }
+  .student-portal #order-confirmation .receipt-total { background: white; border: 2px solid #000; break-inside: avoid; }
+}
+.student-portal .track-table { min-width: 33rem; }
+.student-portal #track-result { margin-top: 1.25rem; }
+.student-portal #track-result-heading { margin: 0 0 .75rem; }
+.student-portal #track-list-feedback:empty { display: none; }

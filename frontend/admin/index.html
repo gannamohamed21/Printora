@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#5348d5">
+  <title>Printora | Overview</title>
+  <link rel="icon" type="image/svg+xml" href="/shared/favicon.svg">
+  <link rel="stylesheet" href="/shared/theme.css">
+  <link rel="stylesheet" href="admin.css">
+  <script defer src="admin-api.js"></script>
+  <script defer src="/shared/activity.js"></script>
+  <script defer src="admin.js"></script>
+  <script defer src="pattern-monitor.js"></script>
+  <script defer src="/shared/account.js"></script>
+  <link rel="stylesheet" href="/shared/shell.css">
+</head>
+<body class="admin-portal app-shell" data-page="dashboard">
+  <aside class="sidebar" id="portal-sidebar">
+    <a class="brand" href="/"><img class="wordmark" src="/shared/printora.svg" alt="Printora"></a>
+    <div class="nav-label">MENU</div>
+    <nav class="nav-links" aria-label="Admin navigation">
+      <a class="nav-link active" data-short="OV" href="index.html"><svg aria-hidden="true"><use href="/shared/shell-icons.svg#home"/></svg>Overview</a>
+      <a class="nav-link" data-short="Q" href="queue.html"><svg aria-hidden="true"><use href="/shared/shell-icons.svg#queue"/></svg>Smart Queue<span class="nav-count" id="nav-pending">—</span></a>
+      <a class="nav-link" data-short="HI" href="history.html"><svg aria-hidden="true"><use href="/shared/shell-icons.svg#orders"/></svg>All Orders</a>
+    <a class="nav-link" href="/admin/#students"><svg aria-hidden="true"><use href="/shared/shell-icons.svg#user"/></svg>Students</a><a class="nav-link" href="/admin/#analytics"><svg aria-hidden="true"><use href="/shared/shell-icons.svg#chart"/></svg>Campus Analytics</a><a class="nav-link" href="/admin/#activity"><svg aria-hidden="true"><use href="/shared/shell-icons.svg#bell"/></svg>Notifications<span id="admin-notice-count" class="nav-count" hidden></span></a><a class="nav-link" href="/admin/#admin-profile"><svg aria-hidden="true"><use href="/shared/shell-icons.svg#user"/></svg>Admin Profile</a><a class="nav-link" href="/admin/#patterns"><svg aria-hidden="true"><use href="/shared/shell-icons.svg#chart"/></svg>Patterns Monitor</a></nav>
+    
+  <div class="sidebar-university"><span class="university-logo"><img src="/shared/ecu-logo.png" alt=""></span><div class="shell-credit ecu-brand"><strong>Egyptian Chinese University</strong><span lang="ar" dir="rtl">الجامعة المصرية الصينية</span></div></div></aside>
+
+  <main class="main-shell">
+    <header class="topbar"><button type="button" class="printora-button secondary shell-menu" aria-controls="portal-sidebar" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true"><use href="/shared/shell-icons.svg#menu"/></svg></button>
+      <div>
+        <h1>Overview</h1>
+      </div>
+      <div class="topbar-right">
+        <button type="button" id="admin-theme" class="button button-small" aria-label="Switch to dark theme">Dark mode</button>
+        <div id="portal-account" class="portal-account"><details class="account-menu"><summary><span class="account-avatar" data-account-initials></span><span data-account-profile>Account</span></summary><div><a data-account-link>My Profile</a><button type="button" class="printora-button secondary">Sign out</button><small role="status"></small></div></details></div>
+      </div>
+    </header>
+
+    <section class="page-content">
+      <div class="filter-bar data-toolbar"><label>Campus <select id="admin-campus" class="printora-input"></select></label><label>Faculty <select id="admin-faculty" class="printora-input"></select></label></div>
+      
+      <div class="welcome-row admin-overview">
+        
+        <a class="button button-primary" href="queue.html">Open order queue</a>
+      </div>
+
+      <section class="metric-grid admin-overview" aria-label="Order statistics">
+        <article class="metric"><span>Total orders</span><strong id="stat-total">—</strong></article>
+        <article class="metric"><span>Pending</span><strong id="stat-pending">—</strong></article>
+        <article class="metric"><span>Printing</span><strong id="stat-printing">—</strong></article>
+        <article class="metric"><span>Ready</span><strong id="stat-ready">—</strong></article>
+        <article class="metric"><span>Registered students</span><strong id="stat-students">0</strong></article><article class="metric"><span>Completed</span><strong id="stat-completed">—</strong></article>
+      </section>
+
+      <div class="chart-grid admin-overview" id="overview-charts"></div><div class="content-grid admin-overview">
+        <section class="panel printora-card recent-panel">
+          <div class="panel-heading">
+            <div><h2>Recent orders</h2></div>
+            <a class="text-link" href="history.html">View history</a>
+          </div>
+          <div class="table-wrap">
+            <table class="printora-table">
+              <thead><tr><th>Order</th><th>Student</th><th>Print job</th><th>Status</th><th>Total</th></tr></thead>
+              <tbody id="recent-orders"><tr><td class="state-cell" colspan="5">Loading orders…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+
+        <aside class="side-column">
+          <section class="panel printora-card revenue-panel">
+            <div class="panel-heading"><div><h2>Completed order value</h2></div></div>
+            <div class="revenue-value" id="stat-revenue">—</div>
+          </section>
+          <section class="panel printora-card activity-panel" data-activity>
+            <div class="panel-heading"><div><h2>Recent notifications</h2></div></div>
+            <ol class="activity-list" id="notifications"><li class="activity-empty">Loading notifications…</li></ol>
+          </section>
+        </aside>
+      </div>
+
+      <section class="panel printora-card student-directory admin-view" id="students" hidden>
+        <div class="data-toolbar search-toolbar"><label class="student-search">Find students <input class="printora-input" id="student-search" type="search" placeholder="Search by student ID or name"></label></div><p id="students-feedback" role="status">Loading students…</p>
+        <div class="table-wrap" role="region" aria-label="Students table" tabindex="0"><table class="printora-table">
+          <thead><tr><th scope="col">Student name</th><th scope="col">Student ID</th><th scope="col">Campus</th><th scope="col">Faculty</th><th scope="col">Last Order Date</th><th scope="col">Number of Orders</th><th scope="col">Account Status</th><th scope="col">Actions</th></tr></thead>
+          <tbody id="registered-students"></tbody>
+        </table></div>
+      </section>
+      <dialog class="order-dialog details-dialog" id="student-drawer" aria-labelledby="student-details-title">
+        <header class="details-header"><h2 id="student-details-title">Student Details</h2><form method="dialog"><button class="printora-button secondary details-close" aria-label="Close student details" autofocus>&times;</button></form></header>
+        <div class="details-body">
+          <div class="student-details-identity"><span class="account-avatar" id="student-avatar" aria-hidden="true"></span><strong id="student-name"></strong><span id="student-account-badge"></span></div>
+          <section aria-labelledby="student-info-heading"><h3 id="student-info-heading">Student information</h3><dl class="details-fields" id="student-information"></dl></section>
+          <section aria-labelledby="student-orders-heading"><h3 id="student-orders-heading">Order history</h3>
+            <div class="table-wrap" role="region" aria-labelledby="student-orders-heading" tabindex="0">
+              <table class="printora-table"><thead><tr><th scope="col">Order ID</th><th scope="col">Order title</th><th scope="col">Order date</th><th scope="col">Status</th><th scope="col">Total</th><th scope="col">Action</th></tr></thead><tbody id="student-history"></tbody></table>
+            </div>
+          </section>
+        </div>
+        <footer class="details-footer"><button type="button" class="printora-button secondary" id="student-account-action"></button><form method="dialog"><button class="printora-button secondary">Close</button></form></footer>
+      </dialog>
+      <dialog id="order-dialog" class="order-dialog details-dialog" aria-labelledby="order-detail-title">
+    <header class="details-header"><h2 id="order-detail-title">Order Details</h2><form method="dialog"><button class="printora-button secondary details-close" aria-label="Close order details" autofocus>&times;</button></form></header>
+    <div id="order-detail" class="details-body"></div>
+    <footer class="details-footer"><div id="order-detail-actions"></div><form method="dialog"><button class="printora-button secondary">Close</button></form></footer>
+  </dialog>
+      <section class="admin-view" id="analytics" hidden><div class="chart-grid" id="campus-analytics"></div></section>
+<section class="admin-view" id="patterns" hidden>
+  <div class="metric-grid patterns-metrics" id="pattern-counts" aria-label="Execution counts"></div>
+  <p class="pattern-scope">Lifetime counts and the latest 200 events are saved in this database.</p>
+  <div class="printora-card panel">
+    <div class="data-toolbar pattern-toolbar">
+      <label>Pattern <select class="printora-input" id="pattern-filter"><option value="">All patterns</option></select></label>
+      <label>Search events <input class="printora-input" id="pattern-search" type="search" placeholder="Class, operation, campus, or order ID"></label>
+      <button type="button" class="printora-button secondary" id="pattern-refresh">Refresh</button>
+      <button type="button" class="printora-button secondary" id="pattern-pause">Pause live updates</button>
+    </div>
+    <p id="pattern-status" role="status"></p>
+    <div class="table-wrap" role="region" aria-label="Pattern execution history" tabindex="0">
+      <table class="printora-table">
+        <thead><tr><th scope="col">Time</th><th scope="col">Pattern</th><th scope="col">Class</th><th scope="col">Operation</th><th scope="col">Details</th></tr></thead>
+        <tbody id="pattern-events"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<section class="notification-center admin-view" id="activity" hidden><div class="notice-toolbar">
+          <label><input type="checkbox" data-notice-select-all> Select all</label>
+          <button type="button" data-notice-clear-selected class="printora-button secondary">Clear selected</button>
+          <button type="button" data-notice-clear-all class="printora-button secondary">Clear all notifications</button>
+          <button type="button" id="read-all-admin-notices" class="printora-button secondary" disabled>Mark all as read</button>
+        </div><p id="admin-notice-feedback" role="status"></p><ol class="activity-list" id="admin-notifications"></ol></section>
+<section class="printora-card profile-panel admin-view" id="admin-profile" hidden><div class="admin-profile-heading"><span class="account-avatar" id="admin-profile-avatar" aria-hidden="true"></span><div><h2 id="admin-profile-name">Account details</h2></div></div><dl id="admin-profile-data" class="admin-profile-grid profile-fields"></dl></section>
+      
+    </section>
+  </main>
+</body>
+</html>

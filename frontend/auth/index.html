@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Printora | Sign in</title>
+  <link rel="icon" href="/shared/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/shared/theme.css">
+  <link rel="stylesheet" href="/auth/auth.css">
+  <script defer src="/auth/auth.js"></script>
+</head>
+<body>
+  <div id="opening" hidden aria-hidden="true"><div><svg viewBox="0 0 270 82"><path d="M12 72 C22 59 28 37 34 17 C49 7 70 12 68 26 C66 38 50 44 30 41" pathLength="1" style="--stroke-delay:0ms"/><path d="M35 68 C43 62 49 53 53 44 L49 62 C57 50 66 41 71 46 C74 48 75 53 80 52" pathLength="1" style="--stroke-delay:155ms"/><path d="M80 52 L75 64 C74 71 81 71 88 64 L97 52 M85 41 L86 40" pathLength="1" style="--stroke-delay:310ms"/><path d="M88 64 C94 58 98 49 100 46 L96 65 C106 49 113 46 118 48 C124 51 113 66 119 67 C124 68 131 60 136 53" pathLength="1" style="--stroke-delay:465ms"/><path d="M134 50 C141 48 147 47 154 47 M145 34 C143 45 135 61 137 67 C142 73 153 62 160 54" pathLength="1" style="--stroke-delay:620ms"/><path d="M160 54 C157 57 153 65 158 69 C166 76 178 62 177 54 C176 47 171 46 166 50 C158 55 170 63 181 58 L188 52" pathLength="1" style="--stroke-delay:775ms"/><path d="M183 62 C187 57 190 49 191 48 L188 66 C194 55 201 48 207 50 C211 52 211 56 216 55" pathLength="1" style="--stroke-delay:930ms"/><path d="M216 55 C223 45 237 47 234 54 C230 49 220 53 216 61 C212 71 221 75 231 64 L236 55 C232 63 232 70 239 70 C248 70 254 63 261 57" pathLength="1" style="--stroke-delay:1085ms"/></svg><div class="ecu-brand"><span>Egyptian Chinese University</span></div></div></div>
+  <main class="auth-layout"><aside class="auth-editorial"><img class="wordmark" src="/shared/printora.svg" alt="Printora"><p class="form-kicker">CAMPUS PRINTING</p><h2>From file to finished print.</h2><div class="paper-sample" aria-hidden="true"><div class="paper-lines"></div><div class="paper-block"></div></div><div class="ecu-brand"><span>Egyptian Chinese University</span></div></aside><div class="auth-card">
+    <img class="wordmark auth-mobile-mark" src="/shared/printora.svg" alt="Printora">
+    <section id="sign-in">
+      <h1>Sign in</h1>
+      <form id="login">
+        <label>Email<input class="printora-input" name="email" type="email" autocomplete="username" maxlength="254" required></label>
+        <label>Password<input class="printora-input" id="login-password" name="password" type="password" autocomplete="current-password" required></label>
+        <label class="inline"><input id="show-password" type="checkbox"> Show password</label>
+        <button class="printora-button primary" type="submit">Sign in</button>
+      </form>
+      <p><a href="/?signup=1">Create a student account</a></p>
+    </section>
+    <section id="sign-up" hidden>
+      <h1>Create a student account</h1>
+      <p>Use your ECU campus, faculty, and student ID.</p>
+      <ol class="signup-progress" aria-label="Registration progress"><li>University</li><li>Personal</li><li>Account</li></ol>
+      <form id="signup" novalidate>
+        <fieldset data-step="0"><legend>University information</legend>
+        <label>Campus<select class="printora-input" name="campus_id" required disabled><option value="">Loading campuses…</option></select></label>
+        <label>Faculty<select class="printora-input" name="faculty_id" required disabled><option value="">Choose a campus first</option></select></label>
+        </fieldset><fieldset data-step="1" hidden><legend>Personal information</legend><label>Full name<input class="printora-input" name="full_name" autocomplete="name" maxlength="100" required></label>
+        <label>Student ID<input class="printora-input" name="student_id" inputmode="numeric" pattern="[0-9]+" maxlength="32" required></label>
+        <label>Email<input class="printora-input" name="email" type="email" autocomplete="email" maxlength="254" required></label>
+        </fieldset><fieldset data-step="2" hidden><legend>Account details</legend><label>Username<input class="printora-input" name="username" autocomplete="username" minlength="3" maxlength="40" aria-describedby="username-rule" required></label>
+        <small id="username-rule">Use 3–40 letters A–Z, digits, underscores, periods or hyphens. Spaces are not allowed.</small>
+        <label>Password<input class="printora-input" name="password" type="password" autocomplete="new-password" aria-describedby="password-rule" required></label>
+        <small id="password-rule">Use 15 to 128 characters.</small>
+        <label>Confirm password<input class="printora-input" name="confirm_password" type="password" autocomplete="new-password" required></label>
+        <label class="inline"><input id="show-signup-passwords" type="checkbox"> Show passwords</label>
+        <small id="confirmation-feedback" role="status"></small>
+        </fieldset><div class="signup-actions"><button class="printora-button secondary" type="button" id="signup-back" hidden>Back</button><button class="printora-button primary" type="submit" id="signup-next" disabled>Continue</button></div>
+      </form>
+      <p><a href="/">Back to sign in</a></p>
+    </section>
+    <p id="auth-feedback" role="status"></p>
+    <p class="mobile-credit">Egyptian Chinese University</p>
+    </div>
+  </main>
+</body>
+</html>

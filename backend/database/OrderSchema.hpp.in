@@ -1,0 +1,9 @@
+#pragma once
+
+namespace printora {
+
+inline constexpr char orderSchema[] = R"PRINTORA_SQL(
+@PRINTORA_ORDER_SCHEMA@
+)PRINTORA_SQL";
+
+}

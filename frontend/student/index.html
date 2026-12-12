@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Printora | Student</title>
+  <link rel="icon" type="image/svg+xml" href="/shared/favicon.svg">
+  <link rel="stylesheet" href="/shared/theme.css">
+  <link rel="stylesheet" href="./student.css">
+  <script defer src="/shared/activity.js"></script>
+  <script type="module" src="./student.js"></script>
+  <script defer src="/shared/account.js"></script>
+  <link rel="stylesheet" href="/shared/shell.css">
+</head>
+<body class="student-portal app-shell">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <aside class="sidebar" id="portal-sidebar">
+    <a class="brand" href="/"><img class="wordmark" src="/shared/printora.svg" alt="Printora"></a>
+    <nav aria-label="Student portal">
+      <a href="#overview" data-view="overview" aria-current="page"><svg aria-hidden="true"><use href="/shared/shell-icons.svg#home"/></svg>Overview</a>
+      <a href="#new-order" data-view="new-order"><svg><use href="./icons.svg#plus"/></svg>New Order</a>
+      <a href="#track-order" data-view="track-order"><svg><use href="./icons.svg#search"/></svg>Track Order</a>
+      <a href="#recent-orders" data-view="recent-orders"><svg><use href="./icons.svg#history"/></svg>My Orders</a>
+      <a href="#how-it-works" data-view="how-it-works"><svg><use href="./icons.svg#help"/></svg>How It Works</a>
+      <a href="#profile" data-view="profile"><svg aria-hidden="true"><use href="/shared/shell-icons.svg#user"/></svg>My Profile</a>
+      <a href="#notifications" data-view="notifications" aria-label="Notifications"><svg aria-hidden="true"><use href="./icons.svg#bell"/></svg> Notifications <span id="notice-count" hidden></span></a>
+    </nav>
+    
+  <div class="sidebar-university"><span class="university-logo"><img src="/shared/ecu-logo.png" alt=""></span><div class="shell-credit ecu-brand"><strong>Egyptian Chinese University</strong><span lang="ar" dir="rtl">الجامعة المصرية الصينية</span></div></div></aside>
+
+  <main id="main" tabindex="-1">
+    <header class="topbar"><button type="button" class="printora-button secondary shell-menu" aria-controls="portal-sidebar" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true"><use href="/shared/shell-icons.svg#menu"/></svg></button><div class="topbar-title"><h1 id="current-view" tabindex="-1">Overview</h1></div><div class="shell-actions"><a class="bell-link" href="#notifications" aria-label="Notifications"><svg aria-hidden="true"><use href="/shared/shell-icons.svg#bell"/></svg></a><button class="theme-button" id="theme-toggle" type="button">
+      <svg><use id="theme-icon" href="./icons.svg#moon"/></svg><span id="theme-label">Dark mode</span>
+    </button><div id="portal-account" class="portal-account"><details class="account-menu"><summary><span class="account-avatar" data-account-initials></span><span data-account-profile>Account</span></summary><div><a data-account-link>My Profile</a><button type="button" class="printora-button secondary">Sign out</button><small role="status"></small></div></details></div></div></header>
+    <div class="workspace">
+      
+      <section id="view-overview" class="unified-overview" aria-labelledby="current-view">
+        <div class="printora-card dashboard-intro">
+          <div><h2 id="student-welcome">Welcome</h2><p id="student-campus-summary"></p></div>
+          <a href="#new-order" class="printora-button primary">Create New Order</a>
+        </div>
+        <dl class="recent-stats dashboard-metrics" id="student-totals"></dl>
+        <div class="student-activity dashboard-activity">
+          <section class="printora-card dashboard-section"><header><h2>Latest printing requests</h2><a href="#recent-orders">My Orders</a></header><ul class="data-list" id="overview-orders"></ul></section>
+          <section class="printora-card dashboard-section"><header><h2>Recent notifications</h2><a href="#notifications">View all</a></header><ul class="data-list" id="overview-notices"></ul></section>
+        </div>
+        <p id="overview-feedback" class="feedback" role="status"></p>
+      </section>
+      <section id="view-profile" class="printora-card view-card" hidden>
+        <span class="account-avatar" id="profile-avatar" aria-hidden="true"></span><dl class="details-list" id="student-profile"></dl>
+        <p id="profile-feedback" class="feedback" role="status"></p>
+      </section>
+      <section id="view-notifications" class="printora-card view-card" hidden>
+        
+        <div class="notice-toolbar">
+          <label><input type="checkbox" data-notice-select-all> Select all</label>
+          <button type="button" data-notice-clear-selected class="printora-button secondary">Clear selected</button>
+          <button type="button" data-notice-clear-all class="printora-button secondary">Clear all notifications</button>
+          <button type="button" id="read-all-notices" class="printora-button secondary">Mark all as read</button>
+        </div>
+        <p id="notice-feedback" class="feedback" role="status"></p><ul id="notice-list"></ul>
+      </section>
+      <section id="view-new-order" aria-labelledby="current-view" hidden>
+        
+        <div id="order-confirmation" class="printora-card confirmation" hidden>
+          <div class="confirmation-mark"><svg><use href="./icons.svg#check"/></svg></div>
+          <div>
+            <div class="receipt-brand">
+              <img class="wordmark" src="/shared/printora.svg" alt="Printora">
+              <div><strong>Printora</strong><h2>Order summary</h2></div>
+            </div>
+            <h2 tabindex="-1" id="confirmation-heading">Order placed</h2>
+            <p>Keep your order ID to check your print status.</p>
+            <div class="confirmation-id"><strong id="saved-order-id"></strong><span id="saved-order-status"></span></div>
+            <div id="confirmation-details"></div>
+            <p><strong>Student ID / Campus / Faculty</strong><br><span id="receipt-identity"></span></p>
+            <p class="ecu-brand">Egyptian Chinese University</p>
+            <div class="receipt-total"><span>Order total</span><strong id="receipt-total"></strong></div>
+            <p class="receipt-note">Order summary only. This is not proof of payment.</p>
+            <div class="actions">
+              <button type="button" class="printora-button secondary" id="copy-id">Copy Order ID</button>
+              <button type="button" class="printora-button primary" id="track-created">Track Order</button>
+              <button type="button" class="printora-button secondary" id="print-receipt">Print Receipt</button>
+              <button type="button" class="printora-button secondary" id="create-another">Create Another Order</button>
+            </div>
+            <p id="copy-feedback" class="feedback" role="status"></p>
+            <p id="receipt-feedback" class="feedback" role="status"></p>
+          </div>
+        </div>
+        <form id="order-form" class="order-grid">
+          <div class="printora-card form-card">
+            <section class="form-section" aria-labelledby="details-heading">
+              <h2 id="details-heading"><span class="section-number">01</span> Order details</h2>
+              <div class="field-grid">
+                <div class="printing-location"><strong>Printing campus</strong><p id="printing-campus">Loading profile…</p></div>
+                <label>Order title<input class="printora-input" name="title" placeholder="e.g. Lecture notes" required maxlength="200"></label>
+              </div>
+            </section>
+            <section class="form-section">
+              <fieldset class="type-fieldset">
+                <legend><span class="section-number">02</span> Printing options</legend>
+                <div class="type-options">
+                  <label class="type-option">
+                    <input type="radio" name="type" value="document" checked>
+                    <svg class="product-art" aria-hidden="true" viewBox="0 0 120 72"><use href="./print-products.svg#document"/></svg>
+                    <strong>Document</strong><span>0.50 EGP / page</span>
+                  </label>
+                  <label class="type-option">
+                    <input type="radio" name="type" value="presentation">
+                    <svg class="product-art" aria-hidden="true" viewBox="0 0 120 72"><use href="./print-products.svg#presentation"/></svg>
+                    <strong>Presentation</strong><span>1.00 EGP / page</span>
+                  </label>
+                  <label class="type-option">
+                    <input type="radio" name="type" value="poster">
+                    <svg class="product-art" aria-hidden="true" viewBox="0 0 120 72"><use href="./print-products.svg#poster"/></svg>
+                    <strong>Poster</strong><span>5.00 EGP / page</span>
+                  </label>
+                </div>
+              </fieldset>
+              <div class="field-grid quantities">
+                <label>Pages<input class="printora-input" name="pages" type="number" min="1" max="1000" step="1" value="1" required aria-describedby="page-range"><small id="page-range">1–1,000 pages</small></label>
+                <label>Copies<input class="printora-input" name="copies" type="number" min="1" max="100" step="1" value="1" required aria-describedby="copy-range"><small id="copy-range">1–100 copies</small></label>
+              </div>
+            </section>
+            <section class="form-section">
+              <fieldset>
+                <legend><span class="section-number">03</span> Additional services <span class="optional">Optional</span></legend>
+                <div class="services">
+                  <label><input type="checkbox" name="services" value="color_printing"><strong>Color Printing</strong><span>+1.00 EGP / printed page</span></label>
+                  <label><input type="checkbox" name="services" value="binding"><strong>Binding</strong><span>+7.50 EGP / copy</span></label>
+                  <label><input type="checkbox" name="services" value="lamination"><strong>Lamination</strong><span>+2.00 EGP / printed page</span></label>
+                </div>
+              </fieldset>
+            </section>
+            <section class="form-section">
+              <label class="urgent-option">
+                <svg><use href="./icons.svg#bolt"/></svg>
+                <span><strong>Mark as urgent</strong><small>Affects queue scheduling only. No extra charge.</small></span>
+                <input type="checkbox" name="urgent">
+              </label>
+            </section>
+          </div>
+
+          <aside class="printora-card quote-card" aria-labelledby="quote-heading">
+            <div class="quote-heading">
+              <span class="icon-tile"><svg><use href="./icons.svg#receipt"/></svg></span>
+              <h2 id="quote-heading"><span class="section-number">04</span> Order review</h2>
+            </div>
+            <dl class="quote-lines">
+              <div><dt>Print type</dt><dd id="summary-type">Document</dd></div>
+              <div><dt>Pages per copy</dt><dd id="summary-page-count">1</dd></div>
+              <div><dt>Copies</dt><dd id="summary-copy-count">1</dd></div>
+              <div><dt>Printed pages</dt><dd id="summary-pages">1</dd></div>
+            </dl>
+            <dl class="quote-lines breakdown" id="quote-breakdown" hidden></dl>
+            <div class="quote-total">
+              <span>Estimated total</span>
+              <output id="quote-price"></output>
+              <p id="quote-feedback" class="feedback" role="status">Getting your quote…</p>
+            </div>
+            <button id="place-order" class="printora-button primary place-order" type="submit">Place Order<svg><use href="./icons.svg#arrow"/></svg></button>
+            <p id="order-error" class="feedback error" role="alert"></p>
+          </aside>
+        </form>
+      </section>
+
+      <section id="view-track-order" aria-labelledby="current-view" hidden>
+        
+        <div class="printora-card view-card">
+          <form id="track-form" class="track-form data-toolbar">
+            <label>Search by Order ID<input class="printora-input" type="search" name="order_id" placeholder="ORD-1001" required maxlength="40" autocomplete="off"></label>
+            <button class="printora-button primary" type="submit">Track Order</button>
+            <button class="printora-button secondary" id="refresh-order" type="button" disabled>Refresh</button>
+          </form>
+          <p class="feedback" id="track-list-feedback" role="status"></p>
+          <div id="track-table-wrap" class="recent-table-wrap" role="region" aria-label="Orders available to track" tabindex="0" hidden>
+            <table class="printora-table recent-table track-table" aria-label="Your orders">
+              <thead><tr><th scope="col">Order ID</th><th scope="col">Title</th><th scope="col">Date</th><th scope="col">Status</th><th scope="col">Track</th></tr></thead>
+              <tbody id="track-list"></tbody>
+            </table>
+          </div>
+          <p class="feedback" id="track-feedback" role="status"></p>
+          <div id="track-result" aria-labelledby="track-result-heading" hidden>
+            <h2 id="track-result-heading" tabindex="-1"></h2>
+            <p id="queue-position" class="feedback" hidden></p>
+            <div class="tracking-meta"><span id="tracking-status"></span><span id="tracking-campus"></span><small>Last refreshed <time id="last-refresh"></time></small></div>
+            <ol class="timeline" id="order-timeline" aria-label="Order progress">
+              <li data-status="pending"><span>1</span>Pending</li>
+              <li data-status="printing"><span>2</span>Printing</li>
+              <li data-status="ready"><span>3</span>Ready</li>
+              <li data-status="completed"><span>4</span>Completed</li>
+            </ol>
+            <div id="tracked-details"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-recent-orders" aria-labelledby="current-view" hidden>
+        
+        <div class="printora-card data-toolbar recent-controls search-toolbar">
+            <label>Search orders<input class="printora-input" id="recent-search" type="search" placeholder="Search by order ID or title"></label>
+            <label>Status<select class="printora-input" id="recent-status"><option value="">All statuses</option><option value="pending">Pending</option><option value="printing">Printing</option><option value="ready">Ready</option><option value="completed">Completed</option></select></label>
+          </div>
+        <div class="printora-card data-panel">
+          <p id="recent-feedback" class="feedback" role="status"></p>
+          <p id="recent-empty" class="feedback" role="status"></p>
+          <div id="recent-table-wrap" class="recent-table-wrap" role="region" aria-label="My orders results" tabindex="0" hidden>
+            <table class="printora-table recent-table" aria-label="My orders, newest first">
+              <thead><tr><th scope="col">Order ID</th><th scope="col">Title</th><th scope="col">Date</th><th scope="col">Status</th><th scope="col">Total</th><th scope="col">Track</th></tr></thead>
+              <tbody id="recent-list"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-how-it-works" aria-labelledby="current-view" hidden>
+        
+        <div class="help-layout">
+          <ol class="help-steps" role="list">
+            <li class="printora-card"><span class="step-number" aria-hidden="true">1</span><div><h2>Customize your order</h2><p>Choose a print type, enter the number of pages and copies, and add color, binding, or lamination as needed.</p></div><svg aria-hidden="true"><use href="./icons.svg#document"/></svg></li>
+            <li class="printora-card"><span class="step-number" aria-hidden="true">2</span><div><h2>Get an instant quote</h2><p>Check the base print cost and each extra in the order summary. The estimate updates as you change your options.</p></div><svg aria-hidden="true"><use href="./icons.svg#receipt"/></svg></li>
+            <li class="printora-card"><span class="step-number" aria-hidden="true">3</span><div><h2>Submit your request</h2><p>Enter a title, then place the order. Keep the order ID or print the order summary.</p></div><svg aria-hidden="true"><use href="./icons.svg#arrow"/></svg></li>
+            <li class="printora-card"><span class="step-number" aria-hidden="true">4</span><div><h2>Track and collect your order</h2><p>Use your ID to check whether your order is Pending, Printing, Ready for pickup, or Completed.</p></div><svg aria-hidden="true"><use href="./icons.svg#search"/></svg></li>
+          </ol>
+          <section class="printora-card view-card pricing-guide" aria-labelledby="guide-heading">
+            <h2 id="guide-heading">Pricing guide</h2>
+            <table class="printora-table">
+              <thead><tr><th scope="col">Option</th><th scope="col">Rate</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Document</th><td>0.50 EGP / page</td></tr>
+                <tr><th scope="row">Presentation</th><td>1.00 EGP / page</td></tr>
+                <tr><th scope="row">Poster</th><td>5.00 EGP / page</td></tr>
+                <tr><th scope="row">Color printing</th><td>1.00 EGP / printed page</td></tr>
+                <tr><th scope="row">Binding</th><td>7.50 EGP / copy</td></tr>
+                <tr><th scope="row">Lamination</th><td>2.00 EGP / printed page</td></tr>
+              </tbody>
+            </table>
+            <p>Urgent requests affect queue scheduling. There is no surcharge.</p>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div id="portal-toast" class="portal-toast" role="status" aria-atomic="true"></div>
+</body>
+</html>

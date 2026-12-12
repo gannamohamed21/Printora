@@ -1,0 +1,43 @@
+body { margin:0; min-height:100vh; font: 1rem/1.55 var(--printora-font); background:var(--printora-bg); color:var(--printora-text); }
+[hidden] { display:none !important; }
+.auth-layout { box-sizing:border-box; min-height:100vh; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:stretch; }
+.auth-editorial { display:flex; flex-direction:column; justify-content:center; gap:16px; padding:clamp(26px,7vw,110px); border-right:1px solid var(--printora-border); }
+.wordmark { width:192px; max-width:100%; height:auto; display:block; }
+:root[data-theme="dark"] .wordmark { filter:brightness(1.5) saturate(.72); }
+.auth-editorial h2 { font: 500 clamp(35px,5.2vw,68px)/1.04 Georgia,serif; letter-spacing:-.055em; max-width:8em; margin:0; }
+.form-kicker { color:var(--printora-accent-text); font-size:.72rem; letter-spacing:.16em; font-weight:700; margin:0; }
+.paper-sample { position:relative; isolation:isolate; margin:1rem 0; width:min(100%,315px); height:140px; }
+.paper-sample::before,.paper-sample::after { content:""; position:absolute; inset:12px 24px 6px 8px; transform:rotate(-6deg); background:var(--printora-surface); border:1px solid var(--printora-border); }
+.paper-sample::after { inset:4px 4px 4px 55px; transform:rotate(5deg); z-index:-1; background:var(--printora-accent); }
+.paper-lines { position:absolute; inset:35px 62px 44px 42px; z-index:1; transform:rotate(-6deg); border-top:4px solid var(--printora-primary); border-bottom:1px solid var(--printora-border); background:repeating-linear-gradient(to bottom,transparent 0 13px,var(--printora-border) 13px 14px); }
+.auth-card { box-sizing:border-box; width:min(100%,32rem); margin:auto; padding:clamp(20px,5vw,52px); }
+.auth-card h1 { margin:.1em 0 .65em; font-size:clamp(1.7rem,4vw,2.5rem); letter-spacing:-.045em; line-height:1.1; }
+.auth-card form,.auth-card fieldset { display:grid; gap:.82rem; }
+.auth-card fieldset { border:0; padding:0; margin:0; min-width:0; }
+.auth-card legend { margin-bottom:.7rem; font-weight:700; }
+.auth-card .inline { display:flex; align-items:center; gap:.35rem; }
+.auth-card label { font-weight:600; }
+.auth-card label .printora-input { margin-top:.22rem; font-weight:400; }
+.auth-card a { color:var(--printora-accent-text); }
+.auth-card #auth-feedback { color:var(--printora-accent-text); }
+.auth-card #auth-feedback:empty,.auth-mobile-mark,.mobile-credit { display:none; }
+.signup-progress { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); list-style:none; gap:.55rem; padding:0; margin:1.25rem 0; }
+.signup-progress li { border-top:2px solid var(--printora-border); padding-top:.45rem; font-size:.78rem; color:var(--printora-muted); }
+.signup-progress [aria-current] { color:var(--printora-accent-text); border-color:var(--printora-primary); font-weight:750; }
+.signup-actions { display:flex; gap:.65rem; }
+.signup-actions button:last-child { flex:1; }
+.ecu-brand { color:var(--printora-muted); font-size:.84rem; }
+.ecu-brand img { display:block; max-height:44px; width:36px; object-fit:contain; }
+#opening { position:fixed; inset:0; z-index:20; display:grid; place-items:center; padding:1rem; background:var(--printora-bg); text-align:center; pointer-events:none; animation: opening-away .35s 2.2s both; }
+#opening svg { display:block; width:min(70vw,420px); fill:none; stroke:var(--printora-primary); stroke-width:4.5; stroke-linecap:round; stroke-linejoin:round; }
+#opening path { stroke-dasharray:1; stroke-dashoffset:1; animation:draw-mark .40s var(--stroke-delay) forwards; }
+#opening .ecu-brand { animation:opening-copy .3s 1.6s both; display:grid; justify-items:center; }
+@keyframes draw-mark { to { stroke-dashoffset:0; } }
+@keyframes opening-copy { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+@keyframes opening-away { from { opacity:1; } to { opacity:0; } }
+@media (max-width:740px) {
+  .auth-layout { display:block; }
+  .auth-editorial { display:none; }
+  .auth-mobile-mark,.mobile-credit { display:block; margin:1rem 0; }
+}
+@media (prefers-reduced-motion:reduce) { #opening { display:none !important; } }

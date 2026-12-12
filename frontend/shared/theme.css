@@ -1,0 +1,177 @@
+:root {
+  color-scheme: light;
+  --printora-font: "Segoe UI", system-ui, sans-serif;
+  --printora-font-sm: .875rem;
+  --printora-font-lg: 1.125rem;
+  --printora-space-1: .25rem;
+  --printora-space-2: .5rem;
+  --printora-space-3: .75rem;
+  --printora-space-4: 1rem;
+  --printora-space-6: 1.5rem;
+  --printora-space-8: 2rem;
+  --printora-radius-sm: .32rem;
+  --printora-radius: .42rem;
+  --printora-radius-lg: .58rem;
+  --printora-pill: 999px;
+  --printora-bg: #f7f6f3;
+  --printora-surface: #fff;
+  --printora-text: #24272c;
+  --printora-muted: #626871;
+  --printora-border: #e3e5e8;
+  --printora-input-border: #a8aab0;
+  --printora-primary: #b5222d;
+  --printora-primary-hover: #941821;
+  --printora-on-primary: #fff;
+  --printora-accent: #f9e9e9;
+  --printora-accent-text: #98232b;
+  --printora-success: #087253;
+  --printora-success-bg: #e1f7ec;
+  --printora-warning: #80500a;
+  --printora-warning-bg: #fff1d6;
+  --printora-error: #ad273b;
+  --printora-shadow: 0 2px 7px rgb(36 39 44 / 4%);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --printora-bg: #1c1b1a;
+  --printora-surface: #252321;
+  --printora-text: #f5f1eb;
+  --printora-muted: #bbb3aa;
+  --printora-border: #413d39;
+  --printora-input-border: #77716a;
+  --printora-primary: #ff999b;
+  --printora-primary-hover: #ffb8b7;
+  --printora-on-primary: #391316;
+  --printora-accent: #3c2728;
+  --printora-accent-text: #ffa8a8;
+  --printora-success: #89e9bf;
+  --printora-success-bg: #193a34;
+  --printora-warning: #ffd18c;
+  --printora-warning-bg: #40311d;
+  --printora-error: #ff9ca9;
+  --printora-shadow: 0 4px 18px rgb(0 0 0 / 18%);
+}
+
+.printora-card {
+  background: var(--printora-surface);
+  border: 1px solid var(--printora-border);
+  border-radius: var(--printora-radius-lg);
+  box-shadow: var(--printora-shadow);
+}
+
+.printora-button, .printora-input {
+  font: inherit;
+  border-radius: var(--printora-radius-sm);
+  min-height: 2.75rem;
+}
+
+.printora-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--printora-space-2);
+  padding: .55rem .9rem;
+  border: 1px solid transparent;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.printora-button.primary { background: var(--printora-primary); color: var(--printora-on-primary); }
+.printora-button.primary:hover:not(:disabled) { background: var(--printora-primary-hover); }
+.printora-button.secondary {
+  background: var(--printora-surface);
+  color: var(--printora-text);
+  border-color: var(--printora-input-border);
+}
+.printora-button.secondary:hover:not(:disabled) { background: var(--printora-accent); }
+.printora-button:disabled { opacity: .62; cursor: default; }
+
+.printora-input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: .55rem .7rem;
+  color: var(--printora-text);
+  background: var(--printora-surface);
+  border: 1px solid var(--printora-input-border);
+}
+.printora-input::placeholder { color: var(--printora-muted); opacity: 1; }
+.printora-button:focus-visible, .printora-input:focus-visible {
+  outline: 2px solid var(--printora-primary);
+  outline-offset: 2px;
+}
+
+.printora-table { width: 100%; border-collapse: collapse; color: var(--printora-text); }
+.printora-table th, .printora-table td {
+  padding: var(--printora-space-3);
+  border-bottom: 1px solid var(--printora-border);
+  text-align: start;
+}
+.printora-table th { background: var(--printora-bg); }
+
+.printora-badge {
+  display: inline-block;
+  padding: .2rem .6rem;
+  border-radius: var(--printora-pill);
+  background: var(--printora-accent);
+  color: var(--printora-accent-text);
+  font-size: .8125rem;
+  font-weight: 650;
+}
+.printora-badge[data-status="pending"] { background: var(--printora-warning-bg); color: var(--printora-warning); }
+.printora-badge[data-status="ready"],
+.printora-badge[data-status="completed"] { background: var(--printora-success-bg); color: var(--printora-success); }
+
+.portal-account {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: .65rem;
+  margin-bottom: 1rem;
+  color: var(--printora-muted);
+  font-size: var(--printora-font-sm);
+}
+.portal-account small:empty { display: none; }
+
+:root { --printora-focus: #bc3441; }
+:root[data-theme="dark"] { --printora-focus: #ffa7ad; }
+::selection { background: var(--printora-accent); color: var(--printora-text); }
+:is(input,select,textarea,button) { accent-color: var(--printora-primary); }
+:is(input,select,textarea,button,a,summary):focus-visible {
+  outline: 2px solid var(--printora-focus);
+  outline-offset: 3px;
+}
+:is(input,select,textarea,button,a,summary) { -webkit-tap-highlight-color: var(--printora-accent); }
+input[type="search"] { appearance: none; }
+input[type="search"]::-webkit-search-cancel-button { appearance: none; }
+input:-webkit-autofill {
+  -webkit-text-fill-color: var(--printora-text);
+  caret-color: var(--printora-text);
+  box-shadow: 0 0 0 1000px var(--printora-surface) inset;
+}
+select option { color: var(--printora-text); background: var(--printora-surface); }
+select option:checked { color: var(--printora-accent-text); background: var(--printora-accent); }
+@supports (appearance: base-select) {
+  select, select::picker(select) { appearance: base-select; }
+  select.printora-input {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .6rem;
+  }
+  select::picker-icon { color: var(--printora-muted); }
+  select::picker(select) {
+    background: var(--printora-surface);
+    color: var(--printora-text);
+    border: 1px solid var(--printora-border);
+    border-radius: var(--printora-radius-sm);
+  }
+  select option { padding: .5rem .65rem; }
+  select option:is(:hover,:focus-visible,:checked) {
+    background: var(--printora-accent);
+    color: var(--printora-accent-text);
+  }
+  select option::checkmark { color: var(--printora-accent-text); }
+}

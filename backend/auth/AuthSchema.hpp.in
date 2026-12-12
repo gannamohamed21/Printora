@@ -1,0 +1,12 @@
+#pragma once
+namespace printora {
+inline constexpr char authMigration[] = R"SQL(
+@PRINTORA_AUTH_SCHEMA@
+)SQL";
+inline constexpr char campusMigration[] = R"SQL(
+@PRINTORA_CAMPUS_SCHEMA@
+)SQL";
+inline constexpr char monitorMigration[] = R"SQL(
+@PRINTORA_MONITOR_SCHEMA@
+)SQL";
+}

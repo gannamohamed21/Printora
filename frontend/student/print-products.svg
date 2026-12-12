@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="document" viewBox="0 0 120 72">
+    <rect x="40" y="17" width="45" height="49" rx="2" fill="#ded8d2" stroke="#a59e98"/>
+    <path d="M35 7h36l10 10v46H35z" fill="#fff" stroke="#a59e98"/>
+    <path d="M71 7v10h10M44 33h28m-28 6h28m-28 6h22m-22 6h23" stroke="#a59e98" fill="none"/>
+    <path d="M44 24h20" stroke="#b5222d" stroke-width="2"/>
+  </symbol>
+  <symbol id="presentation" viewBox="0 0 120 72">
+    <rect x="29" y="18" width="72" height="42" rx="2" fill="#ded8d2" stroke="#a59e98"/>
+    <rect x="21" y="10" width="72" height="42" rx="2" fill="#fff" stroke="#a59e98"/>
+    <path d="M29 19h29m-29 17h24m-24 6h19" stroke="#a59e98"/>
+    <path d="M29 25h20" stroke="#b5222d" stroke-width="2"/>
+    <path d="M65 41v-8h4v8m4 0V26h4v15m4 0V21h4v20" stroke="#b5222d" fill="none"/>
+  </symbol>
+  <symbol id="poster" viewBox="0 0 120 72">
+    <path d="M34 6h54v53c0 4-3 7-7 7H34z" fill="#fff" stroke="#a59e98"/>
+    <path d="M41 14h40v33H41z" fill="#f0d6d2"/>
+    <circle cx="69" cy="23" r="5" fill="#b5222d"/>
+    <path d="M41 46l14-20 12 14 7-8 7 8v7H41z" fill="#b5222d"/>
+    <path d="M41 53h31m-31 6h22" stroke="#a59e98"/>
+  </symbol>
+</svg>

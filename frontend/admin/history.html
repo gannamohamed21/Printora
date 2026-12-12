@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#5348d5">
+  <title>Printora | All Orders</title>
+  <link rel="icon" type="image/svg+xml" href="/shared/favicon.svg">
+  <link rel="stylesheet" href="/shared/theme.css">
+  <link rel="stylesheet" href="admin.css">
+  <script defer src="admin-api.js"></script>
+  <script defer src="/shared/activity.js"></script>
+  <script defer src="admin.js"></script>
+  <script defer src="/shared/account.js"></script>
+  <link rel="stylesheet" href="/shared/shell.css">
+</head>
+<body class="admin-portal app-shell" data-page="history">
+  <aside class="sidebar" id="portal-sidebar">
+    <a class="brand" href="/"><img class="wordmark" src="/shared/printora.svg" alt="Printora"></a>
+    <div class="nav-label">MENU</div>
+    <nav class="nav-links" aria-label="Admin navigation">
+      <a class="nav-link" data-short="OV" href="index.html"><svg aria-hidden="true"><use href="/shared/shell-icons.svg#home"/></svg>Overview</a>
+      <a class="nav-link" data-short="Q" href="queue.html"><svg aria-hidden="true"><use href="/shared/shell-icons.svg#queue"/></svg>Smart Queue<span class="nav-count" id="nav-pending">—</span></a>
+      <a class="nav-link active" data-short="HI" href="history.html"><svg aria-hidden="true"><use href="/shared/shell-icons.svg#orders"/></svg>All Orders</a>
+    <a class="nav-link" href="/admin/#students"><svg aria-hidden="true"><use href="/shared/shell-icons.svg#user"/></svg>Students</a><a class="nav-link" href="/admin/#analytics"><svg aria-hidden="true"><use href="/shared/shell-icons.svg#chart"/></svg>Campus Analytics</a><a class="nav-link" href="/admin/#activity"><svg aria-hidden="true"><use href="/shared/shell-icons.svg#bell"/></svg>Notifications<span id="admin-notice-count" class="nav-count" hidden></span></a><a class="nav-link" href="/admin/#admin-profile"><svg aria-hidden="true"><use href="/shared/shell-icons.svg#user"/></svg>Admin Profile</a><a class="nav-link" href="/admin/#patterns"><svg aria-hidden="true"><use href="/shared/shell-icons.svg#chart"/></svg>Patterns Monitor</a></nav>
+    
+  <div class="sidebar-university"><span class="university-logo"><img src="/shared/ecu-logo.png" alt=""></span><div class="shell-credit ecu-brand"><strong>Egyptian Chinese University</strong><span lang="ar" dir="rtl">الجامعة المصرية الصينية</span></div></div></aside>
+
+  <main class="main-shell">
+    <header class="topbar"><button type="button" class="printora-button secondary shell-menu" aria-controls="portal-sidebar" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true"><use href="/shared/shell-icons.svg#menu"/></svg></button>
+      <div><h1>All Orders</h1></div>
+      <div class="topbar-right">
+        <button type="button" id="admin-theme" class="button button-small" aria-label="Switch to dark theme">Dark mode</button><div id="portal-account" class="portal-account"><details class="account-menu"><summary><span class="account-avatar" data-account-initials></span><span data-account-profile>Account</span></summary><div><a data-account-link>My Profile</a><button type="button" class="printora-button secondary">Sign out</button><small role="status"></small></div></details></div></div>
+    </header>
+
+    <section class="page-content">
+      <div class="filter-bar data-toolbar"><label>Campus <select id="admin-campus" class="printora-input"></select></label><label>Faculty <select id="admin-faculty" class="printora-input"></select></label></div>
+      
+
+      <section class="panel printora-card history-panel">
+        <div class="filter-bar data-toolbar">
+          <label class="search-field">
+            <span class="visually-hidden">Search orders</span>
+            <input id="history-search" type="search" placeholder="Order ID, student or title">
+          </label>
+          <label class="select-control filter-select">
+            <span>Status</span>
+            <select id="status-filter" aria-label="Filter by status">
+              <option value="all">All statuses</option>
+              <option value="pending">Pending</option>
+              <option value="printing">Printing</option>
+              <option value="ready">Ready</option>
+              <option value="completed">Completed</option>
+            </select>
+          </label>
+        </div>
+        <div class="table-wrap" role="region" aria-label="All orders table" tabindex="0">
+          <table class="printora-table">
+            <thead><tr><th>Order ID</th><th>Student name</th><th>Campus</th><th>Faculty</th><th>Status</th><th>Total</th><th>Action</th></tr></thead>
+            <tbody id="history-orders"><tr><td class="state-cell" colspan="7">Loading order history…</td></tr></tbody>
+          </table>
+        </div>
+        <div class="table-foot" id="history-foot"></div>
+      </section>
+
+      
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="order-dialog" class="order-dialog details-dialog" aria-labelledby="order-detail-title">
+    <header class="details-header"><h2 id="order-detail-title">Order Details</h2><form method="dialog"><button class="printora-button secondary details-close" aria-label="Close order details" autofocus>&times;</button></form></header>
+    <div id="order-detail" class="details-body"></div>
+    <footer class="details-footer"><div id="order-detail-actions"></div><form method="dialog"><button class="printora-button secondary">Close</button></form></footer>
+  </dialog>
+</body>
+</html>
